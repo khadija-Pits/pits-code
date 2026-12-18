@@ -41,15 +41,21 @@ const manifest = [
   ['services/hard-drive-recovery/cleanroom-poster.webp', 960, 540, 'Cleanroom video poster'],
 
   // About page
+  ['locations/hero.webp', 900, 700, 'Locations – hero'],
   ['about/hero.webp', 900, 700, 'About – team in cleanroom'],
   ['about/who-we-are-poster.webp', 1280, 720, 'Who We Are video poster'],
   ['about/approach.webp', 700, 500, 'Lab microscope'],
   ['about/expertise-poster.webp', 960, 540, 'Recovery in action video poster'],
+  ['about/legit.webp', 800, 534, 'Hard drive evaluation in the lab'],
+  ['about/locations-map.webp', 1140, 425, 'US map of lab locations'],
 
   // Blog cards
   ['blog/post-1.webp', 600, 400, 'Blog post 1'],
   ['blog/post-2.webp', 600, 400, 'Blog post 2'],
   ['blog/post-3.webp', 600, 400, 'Blog post 3'],
+  ['blog/common-hard-drive-problems.webp', 600, 400, 'Blog – common HDD problems'],
+  ['blog/fire-damaged-hard-drive.webp', 600, 400, 'Blog – fire damaged HDD'],
+  ['blog/hard-drive-grinding.webp', 600, 400, 'Blog – grinding HDD'],
 
   // Video testimonial thumbnails
   ...Array.from({ length: 9 }, (_, i) => [

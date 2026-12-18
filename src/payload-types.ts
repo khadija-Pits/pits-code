@@ -346,6 +346,9 @@ export interface Location {
 export interface User {
   id: number;
   name?: string | null;
+  /**
+   * Admins manage users and site settings. Editors manage content and leads.
+   */
   role: 'admin' | 'editor';
   updatedAt: string;
   createdAt: string;
@@ -716,6 +719,10 @@ export interface Navigation {
         columns?:
           | {
               heading?: string | null;
+              /**
+               * e.g. "Partner With Us" under "Insights".
+               */
+              stack?: boolean | null;
               links?:
                 | {
                     label: string;
@@ -724,15 +731,93 @@ export interface Navigation {
                      */
                     href?: string | null;
                     description?: string | null;
+                    /**
+                     * Shown in a grey box left of the link.
+                     */
+                    icon?:
+                      | (
+                          | 'hard-drive'
+                          | 'raid'
+                          | 'ssd'
+                          | 'flash-drive'
+                          | 'sd-card'
+                          | 'info'
+                          | 'users'
+                          | 'factory'
+                          | 'star'
+                          | 'phone'
+                          | 'process'
+                          | 'help'
+                          | 'settings'
+                          | 'cost'
+                          | 'blog'
+                          | 'case-study'
+                          | 'partner'
+                          | 'timer'
+                        )
+                      | null;
                     id?: string | null;
                   }[]
                 | null;
+              /**
+               * Optional "View all" link under the column.
+               */
+              footerLink?: {
+                label?: string | null;
+                href?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
+        /**
+         * Optional highlighted box on the right of the mega menu.
+         */
+        promo?: {
+          heading?: string | null;
+          /**
+           * Red round icon above the heading.
+           */
+          icon?:
+            | (
+                | 'hard-drive'
+                | 'raid'
+                | 'ssd'
+                | 'flash-drive'
+                | 'sd-card'
+                | 'info'
+                | 'users'
+                | 'factory'
+                | 'star'
+                | 'phone'
+                | 'process'
+                | 'help'
+                | 'settings'
+                | 'cost'
+                | 'blog'
+                | 'case-study'
+                | 'partner'
+                | 'timer'
+              )
+            | null;
+          theme?: ('slate' | 'charcoal') | null;
+          text?: string | null;
+          bullets?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          ctaLabel?: string | null;
+          ctaType?: ('link' | 'phone') | null;
+          ctaHref?: string | null;
+        };
         id?: string | null;
       }[]
     | null;
+  /**
+   * Red call band above the footer, e.g. "Facing Data Loss? Contact Us Immediately"
+   */
+  footerCtaHeading?: string | null;
   footerAbout?: string | null;
   footerColumns?:
     | {
@@ -797,18 +882,44 @@ export interface NavigationSelect<T extends boolean = true> {
           | T
           | {
               heading?: T;
+              stack?: T;
               links?:
                 | T
                 | {
                     label?: T;
                     href?: T;
                     description?: T;
+                    icon?: T;
                     id?: T;
+                  };
+              footerLink?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
                   };
               id?: T;
             };
+        promo?:
+          | T
+          | {
+              heading?: T;
+              icon?: T;
+              theme?: T;
+              text?: T;
+              bullets?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              ctaLabel?: T;
+              ctaType?: T;
+              ctaHref?: T;
+            };
         id?: T;
       };
+  footerCtaHeading?: T;
   footerAbout?: T;
   footerColumns?:
     | T

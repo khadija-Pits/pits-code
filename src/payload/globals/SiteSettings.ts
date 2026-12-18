@@ -1,8 +1,17 @@
 import type { GlobalConfig } from 'payload'
 
+import { tags } from '@/lib/cache-tags'
+
+import { isAdmin, isStaff } from '../access'
+import { revalidateGlobal } from '../hooks/revalidate'
+
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site Settings',
+  admin: { group: 'Settings' },
+  // Editors can view, only admins can change (the phone number is on every page).
+  access: { read: isStaff, update: isAdmin },
+  hooks: { afterChange: [revalidateGlobal([tags.settings])] },
   fields: [
     {
       type: 'tabs',

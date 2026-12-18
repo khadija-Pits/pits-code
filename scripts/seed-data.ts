@@ -3,7 +3,9 @@
  * Links: only the 5 pages in this build get an href; everything else stays
  * empty and renders as plain text until that page exists.
  */
+
 import type { DeviceType } from '../src/lib/devices'
+import type { NavIconName } from '../src/lib/nav-icons'
 
 export const BUILT = {
   home: '/',
@@ -14,7 +16,11 @@ export const BUILT = {
 } as const
 
 type Link = { label: string; href?: string; description?: string }
+type IconLink = Link & { icon: NavIconName }
 const l = (label: string, href = ''): Link => ({ label, href })
+const d = (label: string, description: string, href = ''): Link => ({ label, description, href })
+/** Mega-menu link with an icon. */
+const di = (icon: NavIconName, label: string, description: string, href = ''): IconLink => ({ ...d(label, description, href), icon })
 
 export const siteSettings = {
   phone: '888.611.0737',
@@ -39,16 +45,25 @@ export const navigation = {
         {
           heading: 'Featured Services',
           links: [
-            l('Hard Drive Recovery', BUILT.hardDrive),
-            l('RAID Data Recovery'),
-            l('SSD Data Recovery'),
-            l('External Hard Drive Recovery'),
-            l('Flash Drive Recovery'),
-            l('SD Card Data Recovery'),
-            l('View All Services'),
+            di('hard-drive', 'Hard Drive Recovery', 'All HDD brands and models', BUILT.hardDrive),
+            di('raid', 'RAID Data Recovery', 'Enterprise RAID arrays & servers'),
+            di('ssd', 'SSD Data Recovery', 'All types of solid-state drives'),
+            di('hard-drive', 'External Hard Drive Recovery', 'USB & portable hard drives.'),
+            di('flash-drive', 'Flash Drive Recovery', 'USB flash & thumb drives'),
+            di('sd-card', 'SD Card Data Recovery', 'SD, microSD, CF & more'),
           ],
+          footerLink: l('View All Services'),
         },
       ],
+      promo: {
+        heading: 'Emergency Service',
+        icon: 'timer' as const,
+        theme: 'slate' as const,
+        text: 'Critical data loss? Our emergency service provides priority handling with 24/7 support and expedited recovery.',
+        bullets: [{ text: 'Priority handling' }, { text: '24/7 support' }, { text: 'Same-day evaluation' }],
+        ctaLabel: "Let's Talk",
+        ctaType: 'phone' as const,
+      },
     },
     { ...l('Locations', BUILT.locations), columns: [] },
     {
@@ -57,46 +72,55 @@ export const navigation = {
         {
           heading: 'About',
           links: [
-            l('About Us', BUILT.about),
-            l('Our Clients'),
-            l('Manufacturers'),
-            l('Customer Reviews'),
-            l('Contact Us'),
+            di('info', 'About Us', 'Who we are', BUILT.about),
+            di('users', 'Our Clients', 'Who we serve'),
+            di('factory', 'Manufacturers', 'Expertise with leading brands'),
+            di('star', 'Customer Reviews', 'Client testimonials'),
+            di('phone', 'Contact Us', 'Get in touch with our team'),
           ],
         },
         {
           heading: 'Certifications & Compliance',
-          links: [
-            l('HIPAA Compliant'),
-            l('PCI DSS Compliant'),
-            l('Certified Cleanroom'),
-            l('View All Certifications'),
-          ],
-        },
-        {
-          heading: 'Process & Support',
-          links: [
-            l('How the Process Works'),
-            l('Frequently Asked Questions'),
-            l('Customer File Verification'),
-            l('Service Options'),
-            l('Data Recovery Cost'),
-          ],
+          links: [l('HIPAA Compliant'), l('PCI DSS Compliant'), l('Certified Cleanroom')],
+          footerLink: l('View All Certifications'),
         },
       ],
     },
     {
       ...l('Resources'),
       columns: [
-        { heading: 'Insights', links: [l('Blog'), l('Case Study')] },
-        { heading: 'Partner With Us', links: [l('Partnership Program')] },
         {
-          heading: 'What You Can Expect With PITS',
-          links: [l('Get Started Today', BUILT.requestHelp)],
+          heading: 'Process & Support',
+          links: [
+            di('process', 'How The Process Works', 'Step-by-step recovery process'),
+            di('help', 'Frequently Asked Questions', 'Common questions answered'),
+            di('settings', 'Service Options', 'Choose your service level'),
+            di('cost', 'Data Recovery Cost', 'How Our Pricing Works'),
+          ],
         },
+        {
+          heading: 'Insights',
+          links: [di('blog', 'Blog', 'Latest articles and guides'), di('case-study', 'Case Study', 'Real recovery success stories')],
+        },
+        { heading: 'Partner With Us', stack: true, links: [di('partner', 'Partnership Program', 'Become a partner')] },
       ],
+      promo: {
+        heading: 'What You Can Expect With PITS',
+        theme: 'charcoal' as const,
+        text: 'Whether it’s a failed hard drive or a critical enterprise RAID, our team delivers secure, high-success recovery with clarity and speed you can count on.',
+        bullets: [
+          { text: 'Confidential, secure handling of all devices' },
+          { text: 'Clear diagnostics and upfront pricing' },
+          { text: 'Expertise across HDDs, SSDs, RAID, and more' },
+          { text: 'Fast turnaround with real-time updates' },
+        ],
+        ctaLabel: 'Get Started Today',
+        ctaType: 'link' as const,
+        ctaHref: BUILT.requestHelp,
+      },
     },
   ],
+  footerCtaHeading: 'Facing Data Loss? Contact Us Immediately',
   footerAbout:
     'Expert data recovery services for businesses and individuals. Professional solutions for all storage devices.',
   footerColumns: [

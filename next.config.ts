@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
   // Enables 'use cache' + cacheTag/cacheLife for build-time Payload data.
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Branded 404 for unmatched URLs (we have two root layouts: site and admin).
+    globalNotFound: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     localPatterns: [{ pathname: '/images/**' }, { pathname: '/api/media/file/**' }],

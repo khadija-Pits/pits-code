@@ -15,7 +15,8 @@
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
-    "images:placeholders": "node scripts/make-placeholders.mjs"
+    "images:placeholders": "node scripts/make-placeholders.mjs",
+    "dev:fixtures": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/dev-fixtures.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

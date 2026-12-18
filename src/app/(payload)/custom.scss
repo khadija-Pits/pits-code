@@ -1,0 +1,247 @@
+// PITS branding for the Payload admin. Payload's own CSS sits in a cascade
+// layer, so these unlayered rules win without !important.
+
+:root {
+  --pits-red: #d93927;
+  --pits-red-dark: #c33121;
+  --pits-navy: #1e3a8a;
+  --pits-tint: #fff0f0;
+}
+
+// Primary buttons in brand red
+.btn--style-primary {
+  --bg-color: var(--pits-red);
+  --hover-bg: var(--pits-red-dark);
+  background-color: var(--pits-red);
+  color: #fff;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background-color: var(--pits-red-dark);
+  }
+}
+
+// Focus ring in brand navy
+:focus-visible {
+  outline-color: var(--pits-navy);
+}
+
+// Login page
+.template-minimal,
+.login {
+  background: linear-gradient(135deg, #ffffff 0%, var(--pits-tint) 100%);
+}
+
+html[data-theme='dark'] .template-minimal,
+html[data-theme='dark'] .login {
+  background: linear-gradient(135deg, #202124 3%, #2b2c2f 94%);
+}
+
+.pits-login-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+
+  img {
+    width: 150px;
+    height: auto;
+  }
+
+  span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--theme-elevation-500);
+  }
+}
+
+.pits-before-login {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--theme-elevation-600);
+}
+
+.pits-nav-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Dashboard: leads panel
+.pits-dash {
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 10px;
+  background: var(--theme-elevation-0);
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__all {
+    font-weight: 600;
+    color: var(--pits-red);
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    background: var(--theme-elevation-50);
+    text-decoration: none;
+    color: inherit;
+
+    &--new {
+      background: var(--pits-red);
+      color: #fff;
+
+      &:hover {
+        background: var(--pits-red-dark);
+      }
+    }
+  }
+
+  &__stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__stat-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid var(--theme-elevation-100);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--theme-elevation-600);
+    }
+
+    td a {
+      font-weight: 600;
+    }
+  }
+
+  &__muted {
+    display: block;
+    color: var(--theme-elevation-500);
+  }
+
+  &__nowrap {
+    white-space: nowrap;
+  }
+
+  &__empty {
+    margin: 0;
+    color: var(--theme-elevation-600);
+  }
+}
+
+// Status pills (dashboard)
+.pits-pill {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  &--new {
+    background: var(--pits-tint);
+    color: var(--pits-red-dark);
+  }
+
+  &--contacted {
+    background: #e6ecfa;
+    color: var(--pits-navy);
+  }
+
+  &--closed {
+    background: var(--theme-elevation-100);
+    color: var(--theme-elevation-700);
+  }
+}
+
+// Leads list: status tabs
+.pits-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      border-color: var(--pits-red);
+    }
+
+    &[aria-current='page'] {
+      border-color: var(--pits-red);
+      background: var(--pits-red);
+      color: #fff;
+    }
+  }
+
+  &__count {
+    min-width: 1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.08);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+}

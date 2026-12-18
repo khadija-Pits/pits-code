@@ -22,6 +22,18 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: ' – PITS Admin',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
+    components: {
+      graphics: {
+        Logo: '@/payload/admin/Logo#Logo',
+        Icon: '@/payload/admin/Icon#Icon',
+      },
+      beforeLogin: ['@/payload/admin/BeforeLogin#BeforeLogin'],
+      beforeDashboard: ['@/payload/admin/LeadsDashboard#LeadsDashboard'],
+    },
   },
   collections: [Leads, Reviews, Locations, Media, Users],
   globals: [SiteSettings, Navigation],

@@ -1,50 +1,51 @@
+import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
-import Image from 'next/image'
 
-import { getReviews, getSiteSettings, getStates, telHref } from '@/lib/payload-data'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { BlogCards } from '@/components/sections/BlogCards'
+import { Certifications } from '@/components/sections/Certifications'
+import { CtaWithForm } from '@/components/sections/CtaWithForm'
+import { DashboardPromo } from '@/components/sections/DashboardPromo'
+import { Faq } from '@/components/sections/Faq'
+import { FeatureGrid } from '@/components/sections/FeatureGrid'
+import { Hero } from '@/components/sections/Hero'
+import { ProcessSteps } from '@/components/sections/ProcessSteps'
+import { RequestHelpBlock } from '@/components/sections/RequestHelpBlock'
+import { Reviews } from '@/components/sections/Reviews'
+import { ServiceCards } from '@/components/sections/ServiceCards'
+import { Stories } from '@/components/sections/Stories'
+import { home } from '@/content/en/home'
+import { processSteps, stories, storiesIntro } from '@/content/shared'
+import { getSiteSettings } from '@/lib/payload-data'
+import { faqJsonLd, websiteJsonLd } from '@/lib/seo/jsonld'
+import { pageMetadata } from '@/lib/seo/metadata'
 
-// TEMPORARY setup-check page. Replaced by the real Home page in step 4.
-export default async function SetupCheck({ params }: { params: Promise<{ locale: string }> }) {
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({ ...home.meta, path: '/', absoluteTitle: true })
+}
+
+export default async function HomePage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
-
-  const [settings, states, reviews] = await Promise.all([
-    getSiteSettings(locale),
-    getStates(locale),
-    getReviews({ limit: 3 }),
-  ])
-
-  const swatches = [
-    'bg-brand-red',
-    'bg-brand-red-dark',
-    'bg-brand-navy',
-    'bg-ink',
-    'bg-muted',
-    'bg-line',
-    'bg-tint-red',
-    'bg-star',
-  ]
+  const settings = await getSiteSettings(locale)
 
   return (
-    <main className="container-site py-16">
-      <Image src="/images/brand/pits-logo.svg" alt="PITS Data Recovery" width={95} height={55} priority />
-      <h1 className="mt-6 text-h2">Setup check</h1>
-      <p className="text-muted">
-        Static page reading Payload at build time. Phone from Site Settings:{' '}
-        <a className="font-bold text-brand-red" href={telHref(settings.phone)}>
-          {settings.phone}
-        </a>{' '}
-        · {states.length} states · {reviews.totalDocs} Google reviews · rating{' '}
-        {settings.reviewRating} / {settings.reviewCount}+
-      </p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        {swatches.map((c) => (
-          <div key={c} className={`${c} h-12 w-24 rounded-card border border-line`} title={c} />
-        ))}
-      </div>
-      <div className="mt-8 bg-hero-dark rounded-card p-8 text-white">
-        <p className="text-display font-bold text-white">Professional Data Recovery Services</p>
-      </div>
-    </main>
+    <>
+      <Hero {...home.hero} phone={settings.phone} />
+      <Certifications />
+      <ServiceCards {...home.services} />
+      <FeatureGrid {...home.whyUs} />
+      <Stories {...storiesIntro} stories={stories} />
+      <Reviews locale={locale} />
+      <CtaWithForm {...home.startHere} />
+      <ProcessSteps heading={home.process.heading} steps={processSteps} phone={settings.phone} contact={home.process.contact} />
+      <DashboardPromo {...home.dashboard} portalUrl={settings.portalUrl} />
+      <BlogCards {...home.blog} />
+      <Faq {...home.faq} />
+      <RequestHelpBlock formTitle={home.startHere.form.title} formSubtitle={home.startHere.form.subtitle} />
+      <JsonLd data={[websiteJsonLd(), faqJsonLd(home.faq.items)]} />
+    </>
   )
 }

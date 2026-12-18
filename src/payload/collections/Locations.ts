@@ -1,12 +1,44 @@
 import type { CollectionConfig } from 'payload'
 
+import { tags } from '@/lib/cache-tags'
+
+import { isStaff } from '../access'
+import { revalidateCollection } from '../hooks/revalidate'
+
+type LocationDoc = { slug?: string; parent?: number | string | { slug?: string } | null }
+
+/** Expire this location, its previous slug, its parent state and the list. */
+const locationHooks = revalidateCollection<LocationDoc>(async ({ doc, previousDoc, req }) => {
+  let parentSlug: string | undefined
+  const parent = doc.parent
+  if (parent && typeof parent === 'object') parentSlug = parent.slug
+  else if (parent) {
+    const p = await req.payload.findByID({ collection: 'locations', id: parent, depth: 0, req })
+    parentSlug = p?.slug
+  }
+  return [
+    tags.locations,
+    doc.slug && tags.location(doc.slug),
+    previousDoc?.slug && previousDoc.slug !== doc.slug ? tags.location(previousDoc.slug) : null,
+    parentSlug && tags.location(parentSlug),
+  ]
+})
+
 export const Locations: CollectionConfig = {
   slug: 'locations',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'slug', 'parent'],
     listSearchableFields: ['name', 'slug'],
+    group: 'Content',
   },
+  access: {
+    read: isStaff,
+    create: isStaff,
+    update: isStaff,
+    delete: isStaff,
+  },
+  hooks: locationHooks,
   defaultSort: 'name',
   fields: [
     {

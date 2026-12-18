@@ -4,18 +4,14 @@ import config from '@payload-config'
 import { cacheLife, cacheTag } from 'next/cache'
 import { getPayload } from 'payload'
 
+import { tags } from './cache-tags'
+
 /**
  * Build-time data from Payload. Every getter is cached forever ('max') and
- * tagged; Payload hooks call revalidateTag(...) with these tags so only the
+ * tagged (see ./cache-tags); Payload hooks expire those tags so only the
  * affected static pages are regenerated after an edit in /admin.
  */
-export const tags = {
-  settings: 'settings',
-  navigation: 'navigation',
-  locations: 'locations',
-  location: (slug: string) => `location:${slug}`,
-  reviews: 'reviews',
-} as const
+export { tags }
 
 const payload = () => getPayload({ config })
 
@@ -61,14 +57,10 @@ export async function getReviews(opts: { deviceTypes?: string[]; limit?: number 
       source: { equals: 'google' },
       ...(deviceTypes?.length ? { deviceType: { in: deviceTypes } } : {}),
     },
-    sort: ['-featured', '-date', '-createdAt'],
+    sort: ['-featured', '-date', 'createdAt'],
     limit,
     depth: 1,
   })
 }
 
-/** "888.611.0737" -> "tel:+18886110737" */
-export function telHref(phone: string) {
-  const digits = phone.replace(/\D/g, '')
-  return `tel:+${digits.length === 10 ? `1${digits}` : digits}`
-}
+export { telHref } from './phone'

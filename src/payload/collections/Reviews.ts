@@ -1,13 +1,26 @@
 import type { CollectionConfig } from 'payload'
 
+import { tags } from '@/lib/cache-tags'
 import { deviceTypes } from '@/lib/devices'
+
+import { anyone, isStaff } from '../access'
+import { revalidateCollection } from '../hooks/revalidate'
 
 export const Reviews: CollectionConfig = {
   slug: 'reviews',
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'rating', 'deviceType', 'source', 'featured', 'date'],
+    group: 'Content',
   },
+  // Public read powers the client-side "Load More" (GET /api/reviews).
+  access: {
+    read: anyone,
+    create: isStaff,
+    update: isStaff,
+    delete: isStaff,
+  },
+  hooks: revalidateCollection(() => [tags.reviews]),
   defaultSort: '-date',
   fields: [
     {

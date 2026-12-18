@@ -1,8 +1,91 @@
 {
   "common": {
-    "skipToContent": "Skip to content",
-    "callUs": "Call Us:",
+    "skipToContent": "Skip to content"
+  },
+  "header": {
+    "home": "PITS Data Recovery home",
+    "callUs": "Call us at {phone}",
+    "signIn": "Sign In",
     "requestHelp": "Request Help",
-    "signIn": "Sign in"
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "home": "PITS Data Recovery home",
+    "callBandLabel": "Call PITS Data Recovery",
+    "requestHelp": "Request Help",
+    "callNow": "Call Now",
+    "copyright": "© {year} PITS Data Recovery. All rights reserved.",
+    "globalLabs": "Global Data Recovery Labs:"
+  },
+  "leadForm": {
+    "company": "Company name (optional)",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "device": "Device Type",
+    "devicePlaceholder": "Select Your Device Type",
+    "message": "Description",
+    "messagePlaceholder": "Tell us what problem you’re having…",
+    "consent": "By submitting, you consent to receive project updates and support texts from PITS Data Recovery. Msg frequency varies; data rates may apply. Reply STOP to opt-out, HELP for help. View Privacy Policy & Terms.",
+    "submit": "Request Help",
+    "sending": "Sending…",
+    "successTitle": "Thank you! Your request has been received.",
+    "successText": "A data recovery specialist will contact you shortly. For urgent help, call us any time.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "device": "Select your device type.",
+      "tooLong": "This is too long.",
+      "invalid": "Please check the highlighted fields.",
+      "captcha": "Please complete the security check.",
+      "server": "Something went wrong. Please call us or try again."
+    }
+  },
+  "reviews": {
+    "heading": "Customer Reviews",
+    "basedOn": "Based on {count}+ reviews",
+    "ratingLabel": "Rated {rating} out of 5",
+    "google": "Google",
+    "verified": "Verified review",
+    "readMore": "Read more",
+    "readLess": "Read less",
+    "loadMore": "Load More",
+    "loading": "Loading…",
+    "loadError": "Could not load more reviews."
+  },
+  "stories": {
+    "play": "Play video: {title}",
+    "previous": "Previous stories",
+    "next": "Next stories"
+  },
+  "brands": {
+    "previous": "Previous brands",
+    "next": "Next brands",
+    "page": "Show brands page {page}"
+  },
+  "video": {
+    "play": "Play video: {title}"
+  },
+  "breadcrumbs": {
+    "home": "Home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn’t exist or has moved. If you are dealing with data loss, our team can still help right away.",
+    "home": "Back to Home",
+    "help": "Request Help"
+  },
+  "locations": {
+    "searchLabel": "Search states",
+    "searchPlaceholder": "Search states, e.g. Texas or TX",
+    "clear": "Clear search",
+    "results": "{count, plural, =0 {No states found} one {# state found} other {# states found}}",
+    "noResults": "No state matches your search. We serve all 50 states and Washington, D.C. — call us and we will arrange a secure drop-off or shipping."
+  },
+  "map": {
+    "load": "Show interactive map"
   }
 }

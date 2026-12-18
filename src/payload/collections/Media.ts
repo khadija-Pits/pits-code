@@ -1,13 +1,23 @@
 import type { CollectionConfig } from 'payload'
 
+import { tags } from '@/lib/cache-tags'
+
+import { anyone, isStaff } from '../access'
+import { revalidateCollection } from '../hooks/revalidate'
+
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    read: () => true,
+    read: anyone,
+    create: isStaff,
+    update: isStaff,
+    delete: isStaff,
   },
   admin: {
     useAsTitle: 'alt',
+    group: 'Content',
   },
+  hooks: revalidateCollection(() => [tags.media, tags.reviews]),
   fields: [
     {
       name: 'alt',
